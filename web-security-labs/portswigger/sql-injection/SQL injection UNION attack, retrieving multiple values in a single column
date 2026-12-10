@@ -1,0 +1,17 @@
+## Lab: SQL injection UNION attack, retrieving multiple multiple values in a single column
+
+- **Vulnerability:** SQLi in the product category filter — results returned directly in the response.
+- **Payload:** 
+  - ' UNION SELECT NULL--
+  - ' UNION SELECT NULL,NULL--
+  - ' UNION SELECT 'ASD',NULL--
+  - ' UNION SELECT NULL,'abc'--
+  - ' UNION SELECT NULL, username || '~' || password FROM users--
+- **What I did:** Intercepted the category filter request in burp, injected union select sequentially figuring out;
+    how many columns does the original query returned, the contain a string the retrieve the contents of the users
+    table using the payload [UNION SELECT NULL,username || '~' || password FROM users--]
+- **Why it worked:** Whenever there's only one column that returned a string, you can use string concatanation to retrieve multiple values in that single column
+- **Key concept:** When attack constraints limit you, find creative workarounds instead of assuming the vulnerability is unexploitable
+- **Real world relevance:** Real applications rarely offer ideal condition. Limited columns is a common constraint,
+    knowing techniques to work around it determines whether you successfully extract dat or walk away empty-handed
+- **Note** Workarounds are worth pursuing when cost is low relative to the value gained  — not every constraint deserves to be forced through

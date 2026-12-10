@@ -1,0 +1,17 @@
+## Lab: SQL injection UNION attack, retrieving data from other tables
+
+- **Vulnerability:** SQLi in the product category filter — results returned directly in the response
+- **Payload:**
+  - ' UNION SELECT NULL--
+  - ' UNION SELECT NULL,NULL--
+  - ' UNION SELECT 'ASDD',NULL--
+  - ' UNION SELECT 'ASDD','DER'--
+  - ' UNION SELECT username,password FROM users--
+- **What I did:** Intercepted the category filter request in Burp, injected union select sequentially figuring out
+   how many columns does the original query reuturned, the coloumn that contain a string then retrieve the
+   contents of the users table using the payload [UNION SELECT username,password FROM users--]
+- **Why it worked:** Once you know colomn count AND which colomn accept strings, 
+   you can pull real data from any table in the database insteade of using harmless NULL placeholders.
+- **Key concept:**  The web applicaation treats my untrusted data as excuted logic, causing application to betray its own trust boundaries
+- **Real world relevance:**  In the real world, this flaw can allow an attacker to dump an entire user database and take over high privilege accounts
+

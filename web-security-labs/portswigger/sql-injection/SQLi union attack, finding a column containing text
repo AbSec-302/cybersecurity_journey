@@ -1,0 +1,12 @@
+## Lab: SQL injection UNION attack, finding a coloumn containing text
+
+- **Vulnerability:** SQL injection in product category filter — results returned directly in the response
+- **Payload:** 
+  - ' UNION SELECT NULL,NULL,NULL--
+  - ' UNION SELECT 'SD',NULL,NULL--
+  - ' UNION SELECT NULL,'SDFG,NULL--
+  - ' UNION SELECT NULL,NULL,'GHJ'--
+- **What I did:** Intercepted the category filter request in Burpe, injected union select with interchanging string position until error disappered, confirming the column contain a text
+- **Why it worked:** UNION requires exact data type match between the original query and injected query. NULL works as a placeholder since it's compatible with any data type
+- **Key concept:** This is always on of the first vital steps before any UNION-based data extraction — you must know which column  contain text
+- **Real world relevance:** One of the early reconnaissance step in exploiting any UNION-based SQLi vulnerability on a real target
